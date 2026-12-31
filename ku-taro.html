@@ -89,7 +89,6 @@
           "closes": "21:00"
         }
       ],
-      "acceptsReservations": "https://p.forward.mrck.jp/contact.html",
       "hasMenu": {
         "@type": "Menu",
         "name": "お品書き",
@@ -198,7 +197,7 @@
            font-src 'self' https://fonts.gstatic.com;
            img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.co.jp;
            script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com;
-           connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.co.jp https://ad.doubleclick.net;
+           connect-src 'self' https://ku-taro-shitsumonbako.p-forward.workers.dev https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.co.jp https://ad.doubleclick.net;
            frame-src https://www.googletagmanager.com;" />
 
 <!-- ============ アクセス解析（GA4 / G-MV31MNHJTQ） ============
@@ -219,6 +218,8 @@
 
 <!-- ?v= はキャッシュ対策。CSSを更新したらこの数字も必ず上げること -->
 <link rel="stylesheet" href="css/ku-taro.css?v=20261104a" />
+<meta name="kq-api" content="https://ku-taro-shitsumonbako.p-forward.workers.dev/ask" />
+<link rel="stylesheet" href="css/ku-taro-qa.css?v=20261230a" />
 </head>
 <body>
 
@@ -429,19 +430,6 @@
 
     <p class="courses__note reveal">※ 蟹めし・蟹ラーメンはセルフスタイル（お客様ご自身でよそう形式）です。</p>
 
-    <div class="gift reveal">
-      <span class="gift__en">SPECIAL</span>
-      <div class="gift__inner">
-        <figure class="gift__photo">
-          <img src="images/ku-taro/IMG10.jpg" alt="箸でつまみ上げた、ほぐれる蟹の身。茹で蟹の断面と身のふっくらとした質感" width="900" height="900" loading="lazy" decoding="async" />
-        </figure>
-        <div class="gift__body">
-          <p class="gift__badge">ご予約特典・無料サービス</p>
-          <p class="gift__lead">ご予約いただきました皆様へ<br /><em>茹で蟹（小サイズ 1肩）</em>を、サービス<br />させていただきます！</p>
-          <p class="gift__limit">オープン記念ご提供　<strong>限定20名様／日</strong></p>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -541,5 +529,6 @@
 
 <script src="js/main.js"></script>
 <script src="js/ku-taro-nav.js"></script>
+<script type="module" src="js/ku-taro-qa.js"></script>
 </body>
 </html>

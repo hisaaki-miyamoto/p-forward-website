@@ -1,0 +1,35 @@
+/* 浦島喰太郎「何でも質問箱」。名前はすべて kq- で始め、ページの見た目に触れない */
+.kq-tab,.kq-panel,.kq-panel *{box-sizing:border-box}
+.kq-tab{position:fixed;right:0;top:44%;z-index:90;width:42px;height:156px;padding:0;border:1px solid #c5a880;border-right:0;border-radius:10px 0 0 10px;background:#0b192c;color:#fff;cursor:pointer;writing-mode:vertical-rl;font:600 15px/40px "Shippori Mincho","Yu Mincho",serif;letter-spacing:.08em}
+.kq-tab:hover{background:#9e2a22}
+.kq-tab.kq-off{visibility:hidden}
+.kq-panel{position:fixed;right:0;bottom:0;z-index:210;width:372px;max-height:min(600px,82vh);max-height:min(600px,82dvh);display:flex;flex-direction:column;background:#faf8f5;color:#16202c;border:1px solid rgba(22,32,44,.28);border-top:3px solid #c5a880;border-radius:12px 0 0 0;box-shadow:0 8px 30px rgba(11,25,44,.35);font:400 15px/1.7 "Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;text-align:left}
+.kq-panel[hidden]{display:none}
+.kq-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 6px 6px 18px;background:#0b192c;color:#fff;border-radius:10px 0 0 0}
+.kq-head h2{margin:0;color:#fff;font:600 16px/1.5 "Shippori Mincho","Yu Mincho",serif;letter-spacing:.04em}
+.kq-x{width:44px;height:44px;border:0;background:none;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.kq-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:12px 18px;overscroll-behavior:contain}
+.kq-body p{margin:0 0 8px}
+.kq-ex{display:block;width:100%;min-height:44px;padding:9px 0;border:0;border-bottom:1px solid rgba(22,32,44,.14);background:none;color:#16202c;font:inherit;text-align:left;cursor:pointer}
+.kq-ex:hover{color:#9e2a22}
+.kq-q{padding-left:10px;border-left:3px solid #c5a880;color:#46535f}
+.kq-q:focus{outline:none}
+.kq-a{font-size:16px;white-space:pre-line}
+.kq-panel a{color:#9e2a22;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.kq-more{display:block;min-height:44px;margin:4px 0;padding:0;border:0;background:none;color:#16202c;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.kq-body .kq-p{margin-bottom:10px;font-size:14px}
+.kq-more.kq-priv{min-height:36px;margin:0;font-size:12.5px;color:#46535f}
+.kq-form{padding-bottom:6px!important}
+.kq-mail{font-size:13.5px;color:#46535f}
+.kq-form{flex:none;padding:10px 18px 14px;border-top:1px solid rgba(22,32,44,.14)}
+.kq-form label{display:block;font-size:13.5px;color:#46535f}
+.kq-form strong{display:block;color:#9e2a22;font-size:13px;line-height:1.5}
+.kq-form small{display:block;margin-top:6px;color:#46535f;font-size:12px;line-height:1.5}
+.kq-row{display:flex;gap:8px;margin-top:4px}
+.kq-send{flex:none;width:72px;border:0;border-radius:8px;background:#0b192c;color:#fff;font:600 15px/1 "Shippori Mincho","Yu Mincho",serif;cursor:pointer}
+.kq-send:hover{background:#9e2a22}
+.kq-send:disabled{background:#6b7681;cursor:default}
+.kq-form input{flex:1;min-width:0;height:46px;padding:0 10px;border:1px solid #6b7681;border-radius:8px;background:#fff;color:#16202c;font:inherit;font-size:16px}
+.kq-tab:focus-visible,.kq-panel :focus-visible{outline:3px solid #1b5faa;outline-offset:2px}
+.kq-head :focus-visible{outline-color:#fff;outline-offset:-4px}
+@media(max-width:767px){.kq-tab{width:36px;height:140px;font-size:14px;line-height:34px}.kq-panel{width:100%;border-radius:12px 12px 0 0}.kq-head{border-radius:10px 10px 0 0}}

@@ -22,7 +22,7 @@
 - 運営: 株式会社 P.FORWARD
 - 仕入・監修: 株式会社 丸近
 - 公式ページ: https://p.forward.mrck.jp/ku-taro.html
-- 予約・問い合わせ: https://p.forward.mrck.jp/contact.html
+- 問い合わせ: https://p.forward.mrck.jp/contact.html
 
 ## お品書き（すべて税込）
 
@@ -45,11 +45,6 @@
 - お一人様につき、料理プランを一つご注文いただく（3歳以下のお子様は対象外）
 - 蟹めしと蟹ラーメンはセルフスタイル（お客様ご自身でよそう形式）
 - ドリンク等は別途
-
-## 特典
-
-- ご予約いただいた方へ、茹で蟹（小サイズ 1肩）を無料サービス
-- オープン記念、1日限定20名様
 
 ## 料理
 
@@ -77,4 +72,4 @@
 - [焼き蟹 浦島喰太郎 公式](https://p.forward.mrck.jp/ku-taro.html): 当店の公式ページ
 - [株式会社 P.FORWARD](https://p.forward.mrck.jp/): 運営会社。地方創生・観光・新業態を手がける
 - [株式会社 丸近](https://www.kani-mrck.com/): 蟹の仕入・監修。香住の水産加工会社
-- [お問い合わせ・ご予約](https://p.forward.mrck.jp/contact.html)
+- [お問い合わせ](https://p.forward.mrck.jp/contact.html)
