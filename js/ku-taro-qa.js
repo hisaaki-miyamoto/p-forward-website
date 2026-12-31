@@ -1,4 +1,4 @@
-import { MAIL, QA, PRIVACY } from './ku-taro-qa-data.js';
+import { MAIL, QA, PRIVACY } from './ku-taro-qa-data.js?v=20261231a';
 const API = document.querySelector('meta[name="kq-api"]')?.content || ''; // 空なら、AIなしで言葉でさがすだけ
 /* 浦島喰太郎「何でも質問箱」。AIは答えの番号を選ぶだけで、出す文は ku-taro-qa-data.js の物。AIが止まった時は、言葉でさがす形に戻る */
 (() => {
@@ -26,7 +26,7 @@ const API = document.querySelector('meta[name="kq-api"]')?.content || ''; // 空
   if (API) form.append(el('strong', '', 'お名前・電話番号・メールアドレスは書かないでください。'));
   form.append(row);
   if (API) {
-    const s = el('small', '', '質問は、答えを選ぶためにAI（米国Anthropic社）へ送ります。AIの答えは間違うことがあります。'), b = el('button', 'kq-more kq-priv', 'ご質問の取り扱いについて');
+    const s = el('small', '', '質問は、答えを選ぶためにAI（米国Anthropic社）へ送ります。AIの答えは間違うことがあります。お答えできなかった質問は、案内を増やすために記録します。'), b = el('button', 'kq-more kq-priv', 'ご質問の取り扱いについて');
     b.type = 'button'; b.onclick = () => { turn++; show('ご質問の取り扱いについて', ...PRIVACY.map(t => el('p', 'kq-p', t)), mail('お問い合わせ：')); }; form.append(s, b);
   }
   panel.append(head, body, form);
@@ -70,7 +70,7 @@ const API = document.querySelector('meta[name="kq-api"]')?.content || ''; // 空
     if (!API) return near(q);
     const my = ++turn; send.disabled = true; show(q, el('p', 'kq-a', '答えをさがしています…'));
     let r = {};
-    try { r = await (await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q }), signal: AbortSignal.timeout(20000), credentials: 'omit', referrerPolicy: 'no-referrer' })).json(); } catch { }
+    try { r = await (await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q, rec: 1 }), signal: AbortSignal.timeout(20000), credentials: 'omit', referrerPolicy: 'no-referrer' })).json(); } catch { }
     send.disabled = false; if (my !== turn) return; input.value = '';
     const hit = r?.kind === 'answered' && Array.isArray(r.ids) ? r.ids.map(id => QA.find(x => x.id === id)).filter(Boolean) : [];
     if (hit.length) return show(q, ...hit.flatMap(parts));
