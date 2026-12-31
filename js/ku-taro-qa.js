@@ -1,4 +1,4 @@
-import { MAIL, QA, PRIVACY } from './ku-taro-qa-data.js?v=20261231a';
+import { MAIL, QA, PRIVACY } from './ku-taro-qa-data.js?v=20261231b';
 const API = document.querySelector('meta[name="kq-api"]')?.content || ''; // 空なら、AIなしで言葉でさがすだけ
 /* 浦島喰太郎「何でも質問箱」。AIは答えの番号を選ぶだけで、出す文は ku-taro-qa-data.js の物。AIが止まった時は、言葉でさがす形に戻る */
 (() => {
@@ -56,8 +56,8 @@ const API = document.querySelector('meta[name="kq-api"]')?.content || ''; // 空
     return out;
   };
   const answer = it => { turn++; show(it.q, ...parts(it)); };
-  const near = q => { // AIを使わない時・止まった時
-    const r = find(q); if (!r.length) return show(q, el('p', 'kq-a', '近い質問が見つかりませんでした。'), mail('メールでお問い合わせください：'));
+  const near = (q, none = '近い質問が見つかりませんでした。') => { // AIを使わない時・止まった時
+    const r = find(q); if (!r.length) return show(q, el('p', 'kq-a', none), mail('メールでお問い合わせください：'));
     show(q, el('p', '', 'この中にありますか？'), ...r.map(it => { const b = el('button', 'kq-ex', it.q); b.type = 'button'; b.onclick = () => answer(it); return b; }));
   };
   const TEXT = {
@@ -75,7 +75,7 @@ const API = document.querySelector('meta[name="kq-api"]')?.content || ''; // 空
     const hit = r?.kind === 'answered' && Array.isArray(r.ids) ? r.ids.map(id => QA.find(x => x.id === id)).filter(Boolean) : [];
     if (hit.length) return show(q, ...hit.flatMap(parts));
     if (Object.hasOwn(TEXT, r?.kind)) return show(q, el('p', 'kq-a', TEXT[r.kind]), ...(r.kind === 'offtopic' ? [] : [mail('メール：')]));
-    near(q);
+    near(q, r?.kind === 'limit' ? '本日の質問箱の受付は、ここまでとなりました。' : undefined);
   };
 
   const open = () => { panel.hidden = false; tab.classList.add('kq-off'); tab.setAttribute('aria-expanded', 'true'); if (!body.firstChild) home(); x.focus(); };
