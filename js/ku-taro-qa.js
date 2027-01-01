@@ -1,4 +1,4 @@
-import { MAIL, QA, PRIVACY } from './ku-taro-qa-data.js?v=20261231c';
+import { MAIL, QA, PRIVACY } from './ku-taro-qa-data.js?v=20270101a';
 const API = document.querySelector('meta[name="kq-api"]')?.content || ''; // 空なら、AIなしで言葉でさがすだけ
 /* 浦島喰太郎「何でも質問箱」。AIは答えの番号を選ぶだけで、出す文は ku-taro-qa-data.js の物。AIが止まった時は、言葉でさがす形に戻る */
 (() => {
