@@ -1,4 +1,4 @@
-import { MAIL, QA, PRIVACY } from './ku-taro-qa-data.js?v=20270101b';
+import { MAIL, QA, PRIVACY } from './ku-taro-qa-data.js?v=27.01.3';
 const API = document.querySelector('meta[name="kq-api"]')?.content || ''; // 空なら、AIなしで言葉でさがすだけ
 /* 浦島喰太郎「何でも質問箱」。AIは答えの番号を選ぶだけで、出す文は ku-taro-qa-data.js の物。AIが止まった時は、言葉でさがす形に戻る */
 (() => {
@@ -26,9 +26,11 @@ const API = document.querySelector('meta[name="kq-api"]')?.content || ''; // 空
   if (API) form.append(el('strong', '', 'お名前・電話番号・メールアドレスは書かないでください。'));
   form.append(row);
   if (API) {
-    const s = el('small', '', '質問は、答えを選ぶためにAI（米国Anthropic社）へ送ります。AIの答えは間違うことがあります。お答えできなかった質問は、案内を増やすために記録します。'), b = el('button', 'kq-more kq-priv', 'ご質問の取り扱いについて');
+    const s = el('small', '', '質問は、答えを選ぶためにAI（米国Anthropic社）へ送ります。AIの答えは間違うことがあります。お答えできなかった質問と、「はい」「いいえ」を押した質問は、案内を良くするために記録します。'), b = el('button', 'kq-more kq-priv', 'ご質問の取り扱いについて');
     b.type = 'button'; b.onclick = () => { turn++; show('ご質問の取り扱いについて', ...PRIVACY.map(t => el('p', 'kq-p', t)), mail('お問い合わせ：')); }; form.append(s, b);
   }
+  const v = new URL(import.meta.url).searchParams.get('v'); // 右下の版の番号。ページが読み込んだ版をそのまま出す
+  if (v) form.append(el('span', 'kq-ver', `Ver.${v}`));
   panel.append(head, body, form);
 
   const mail = lead => { const p = el('p', 'kq-mail', lead), a = el('a', '', MAIL); a.href = 'mailto:' + MAIL; p.append(a); return p; };
@@ -60,6 +62,18 @@ const API = document.querySelector('meta[name="kq-api"]')?.content || ''; // 空
     const r = find(q); if (!r.length) return show(q, el('p', 'kq-a', none), mail('メールでお問い合わせください：'));
     show(q, el('p', '', 'この中にありますか？'), ...r.map(it => { const b = el('button', 'kq-ex', it.q); b.type = 'button'; b.onclick = () => answer(it); return b; }));
   };
+  // 「解決しましたか？」：書いた質問にAIが答え、印（sig）が付いて来た時だけ出す。押した時だけ、質問の文を送って残す
+  const ask = (q, r) => {
+    const d = el('div', 'kq-ok'), t = el('p', '', 'この答えで解決しましたか？'), w = el('div', 'kq-okrow'); d.setAttribute('role', 'group'); d.setAttribute('aria-label', t.textContent);
+    const done = (ok, ...n) => {
+      fetch(API.replace(/ask$/, 'ok'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q, ids: r.ids, sig: r.sig, ok }), keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => { });
+      const p = el('div', 'kq-ok'); p.tabIndex = -1; p.append(...n); d.replaceWith(p); p.focus();
+    };
+    const yn = (s, f) => { const b = el('button', 'kq-yn', s); b.type = 'button'; b.onclick = f; w.append(b); };
+    yn('はい', () => done(true, el('p', '', 'ありがとうございます。今後のご案内に役立てます。')));
+    yn('いいえ', () => done(false, el('p', '', 'お役に立てず、申し訳ございません。よろしければ、メールでお問い合わせください。'), mail('メール：')));
+    d.append(t, el('small', '', '押すと、ご質問の文を記録し、90日以内に消します。「はい」の時は、短く言い直して、AIの見本に使う場合があります。'), w); return d;
+  };
   const TEXT = {
     unknown: 'その事は、ここではまだお答えできません。メールでお問い合わせください。',
     offtopic: 'こちらでは、浦島喰太郎の事だけお答えしています。',
@@ -70,10 +84,10 @@ const API = document.querySelector('meta[name="kq-api"]')?.content || ''; // 空
     if (!API) return near(q);
     const my = ++turn; send.disabled = true; show(q, el('p', 'kq-a', '答えをさがしています…'));
     let r = {};
-    try { r = await (await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q, rec: 1 }), signal: AbortSignal.timeout(20000), credentials: 'omit', referrerPolicy: 'no-referrer' })).json(); } catch { }
+    try { r = await (await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q, rec: 1, ok: 1 }), signal: AbortSignal.timeout(20000), credentials: 'omit', referrerPolicy: 'no-referrer' })).json(); } catch { }
     send.disabled = false; if (my !== turn) return; input.value = '';
     const hit = r?.kind === 'answered' && Array.isArray(r.ids) ? r.ids.map(id => QA.find(x => x.id === id)).filter(Boolean) : [];
-    if (hit.length) return show(q, ...hit.flatMap(parts));
+    if (hit.length) return show(q, ...hit.flatMap(parts), ...(r.sig ? [ask(q, r)] : []));
     if (Object.hasOwn(TEXT, r?.kind)) return show(q, el('p', 'kq-a', TEXT[r.kind]), ...(r.kind === 'offtopic' ? [] : [mail('メール：')]));
     near(q, r?.kind === 'limit' ? '本日の質問箱の受付は、ここまでとなりました。' : undefined);
   };
